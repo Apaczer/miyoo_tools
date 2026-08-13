@@ -1,5 +1,8 @@
 #!/bin/busybox sh
 
+find()	{ busybox find "$@"; } # busybox `find` don't have -printf with format string e.g. find . -printf '%P\n'
+cut()	{ busybox cut "$@"; } # use explicitly busybox `cut` cmd for correct FIELD list option
+
 # Requires ShellectApp=/usr/bin/shellect
 if ! command -v shellect > /dev/null; then
 	echo "ERROR: Missing dependence! Please install \"shellect\" script in your PATH from https://github.com/huijunchen9260/shellect !"
@@ -8,6 +11,12 @@ if ! command -v shellect > /dev/null; then
 fi
 
 content="$1"
+
+if test -z "$1" ; then
+  echo -e "\nusage : dosbox_setup.sh directory OR ZIP|7zip file \n"
+  sleep 2
+  exit
+fi
 
 wait_msg_func() {
 	## read is different in POSIX shell (should work on BusyBox)
@@ -59,10 +68,10 @@ read_success=false
 if test -d "$content"; then
 	#Directory path
 	if test x"$show_bat" = "xyes"; then
-		cat DOSBOX.BAT \
+		cat "${content}"/DOSBOX.BAT \
 		 && read_success=true
 	else
-		find "${content}" -printf '%P\n' | shellect | sed 's:/:\\:g' | tee "${content}"/DOSBOX.BAT \
+		find "${content}" -mindepth 1 -print | sed "s:^$content/::" | grep -Ei "EXE|BAT|COM" | sellect_file_func | sed 's:/:\\:g' | tee "${content}"/DOSBOX.BAT \
 		 && write_success=true
 	fi
 elif test -f "$content"; then
