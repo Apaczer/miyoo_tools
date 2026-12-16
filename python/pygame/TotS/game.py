@@ -1,8 +1,9 @@
+#!/usr/bin/python3
 #I - IMPORT AND INITIALIZE
 import pygame, random, Mainfinal3,sys,time
 from pygame import *
 pygame.init() 
-screen = pygame.display.set_mode((640, 480))
+screen = pygame.display.set_mode((320, 240))
 def instruction():
     """This is the instrction screen for the game."""
 
@@ -24,7 +25,7 @@ def instruction():
     insgroup = pygame.sprite.Group()
     
     #Display the instrction
-    instructionfont = pygame.font.Font("./Font/PittoresqJugendstil.ttf", 25)
+    instructionfont = pygame.font.Font("./font/PittoresqJugendstil.ttf", 12)
     message = ('                       T o w e r  o f  t h e  S o r c e r e r  V2.0',\
                '                              Developed by:',\
                '                                 Yicheng Chen           ',\
@@ -69,7 +70,7 @@ def instruction():
         insgroup.clear(screen, background)
         insgroup.draw(screen)
         for i in range(len(instructiontxtlist)):
-            screen.blit(instructiontxtlist[i],(50,35*i+20))
+            screen.blit(instructiontxtlist[i],(25,18*i+10))
         
         
         pygame.display.flip()
@@ -227,7 +228,7 @@ def game():
     keepGoing = True
     quitgame = False
     current_floor = 0
-    pygame.mixer.music.load('./sound/background.mp3')
+    pygame.mixer.music.load('./sound/background.wav')
     pygame.mixer.music.set_volume(0.5)    
     pygame.mixer.music.play(-1)
     movesound = pygame.mixer.Sound('./sound/move.wav')
@@ -258,8 +259,8 @@ def game():
                 
             elif event.type == pygame.KEYDOWN:
                 
-                playerx = player.getX()/32
-                playery = player.getY()/32
+                playerx = player.getX() // 16
+                playery = player.getY() // 16
                 
                 if event.key == pygame.K_UP:
                     player.change_image(6)
@@ -373,7 +374,7 @@ def congratulation():
     conggroup = pygame.sprite.Group()
     
     #Display the instrction
-    instructionfont = pygame.font.Font("./Font/PittoresqJugendstil.ttf", 40)
+    instructionfont = pygame.font.Font("./font/PittoresqJugendstil.ttf", 20)
     message = ('    YOU BEAT THE DARKNESS FORCE!!!',\
                '                                           ',\
                '            YOU SAVE THE WORLD!!!'
@@ -411,7 +412,7 @@ def congratulation():
         conggroup.clear(screen, background)
         conggroup.draw(screen)
         for i in range(len(instructiontxtlist)):
-            screen.blit(instructiontxtlist[i],(50,35*i+200))
+            screen.blit(instructiontxtlist[i],(25,18*i+100))
         
         
         pygame.display.flip()
@@ -560,8 +561,8 @@ def change_floor ( player, map_object, dungeon_map,currentLevel,x, y ):
     # the drop points of the player when changing floors (y,x)
     down = [[1,2],[2,13],[2,1],[-1,-1]]
     up = [[-1,-1],[5,8],[12,4],[1,3]]
-    playerx = player.getX()/32
-    playery = player.getY()/32
+    playerx = player.getX() // 16
+    playery = player.getY() // 16
     
     if (dungeon_map[currentLevel][y][x] > 2) and (dungeon_map[currentLevel][y][x] <5):
         for b in range ( 15 ):
@@ -572,7 +573,7 @@ def change_floor ( player, map_object, dungeon_map,currentLevel,x, y ):
     
         if dungeon_map[currentLevel][y][x] == 3:
             currentLevel += 1
-            print currentLevel
+            print(currentLevel)
             dungeon_map[currentLevel][up[currentLevel][0]][up[currentLevel][1]]= 1
             dungeon_map[currentLevel-1][playery][playerx] = 0
             map_object[currentLevel][up[currentLevel][0]][up[currentLevel][1]]= player
@@ -581,7 +582,7 @@ def change_floor ( player, map_object, dungeon_map,currentLevel,x, y ):
 
         if dungeon_map[currentLevel][y][x] == 4:
             currentLevel -= 1 
-            print currentLevel
+            print(currentLevel)
             dungeon_map[currentLevel][down[currentLevel][0]][down[currentLevel][1]]= 1
             dungeon_map[currentLevel+1][playery][playerx] = 0
             map_object[currentLevel][down[currentLevel][0]][down[currentLevel][1]]= player
